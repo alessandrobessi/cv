@@ -118,6 +118,7 @@ books:
       signals, IP addressing, routing, DNS, encryption, HTTP, and cloud
       networking.
     url: "https://alessandrobessi.github.io/thinking-in-packets"
+    repo: "https://github.com/alessandrobessi/thinking-in-packets"
   - title: "Thinking in Tokens: A Mental Model for Modern AI Systems"
     description: >
       A conceptual introduction to modern AI for curious readers without a
@@ -125,3 +126,13 @@ books:
       transformers, and hallucination as one cumulative mental model rather
       than a list of disconnected techniques.
     url: "https://alessandrobessi.github.io/thinking-in-tokens"
+    repo: "https://github.com/alessandrobessi/thinking-in-tokens"
+  - title: "Thinking in Cycles: A Mental Model for Linux Performance"
+    description: >
+      A practical, intuition-first guide to Linux performance engineering,
+      building a cumulative model of how workloads become processes and
+      threads, how Linux schedules them, how CPUs, caches, memory, and NUMA
+      shape performance, and how tools like perf, flame graphs, BCC, and
+      bpftrace expose each layer.
+    url: "https://alessandrobessi.github.io/thinking-in-cycles"
+    repo: "https://github.com/alessandrobessi/thinking-in-cycles"

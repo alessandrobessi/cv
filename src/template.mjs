@@ -112,6 +112,10 @@ function renderBooks(books = []) {
         ${book.year ? `<span class="entry-dates">${escapeHtml(book.year)}</span>` : ''}
       </div>
       ${book.description ? `<p>${escapeHtml(book.description)}</p>` : ''}
+      ${book.url || book.repo ? `<div class="entry-subtitle">${[
+        book.url && `<a href="${escapeHtml(book.url)}">Read online</a>`,
+        book.repo && `<a href="${escapeHtml(book.repo)}">GitHub</a>`,
+      ].filter(Boolean).join(' · ')}</div>` : ''}
     </div>`
     )
     .join('\n');
