@@ -2,7 +2,7 @@
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   --color-text: #1a1a1a;
   --color-muted: #555;
-  --color-accent: #2454b8;
+  --color-accent: #1f3a68;
   --max-width: 800px;
 }
 
@@ -90,12 +90,52 @@ h2 {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.3rem;
+  gap: 1rem;
 }
 
 .entry-title {
   font-weight: 600;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.entry.compact {
+  margin-bottom: 0.5rem;
+}
+
+.entry.compact .entry-subtitle {
+  margin-bottom: 0;
+}
+
+.projects {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.projects li {
+  margin-bottom: 0.2rem;
+}
+
+.project-name {
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+}
+
+.projects a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.note a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.note {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
 }
 
 .entry-title a {
@@ -125,7 +165,7 @@ h2 {
 }
 
 .skill-group {
-  margin-bottom: 0.4rem;
+  margin: 0 0 0.3rem;
 }
 
 .skill-category {
@@ -149,8 +189,32 @@ h2 {
     max-width: none;
   }
 
+  html {
+    font-size: 9.5pt;
+  }
+
+  body {
+    line-height: 1.38;
+  }
+
+  .header {
+    margin-bottom: 1rem;
+  }
+
+  section {
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    margin: 0 0 0.5rem;
+  }
+
+  .entry {
+    margin-bottom: 0.8rem;
+  }
+
   @page {
     size: A4;
-    margin: 1.5cm;
+    margin: 1.6cm 1.7cm;
   }
 }

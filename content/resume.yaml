@@ -1,34 +1,44 @@
 basics:
-  name: "Alessandro Bessi"
-  title: "AI Engineer"
+  name: "Alessandro Bessi, PhD"
+  title: "Software & Systems Engineering | Distributed Systems & Performance"
   email: "alessandro.bessi@proton.me"
   phone: "+39 331 3427237"
-  location: "Remote / Firenze, Italy"
+  location: "Florence, Italy · Remote (Europe / international)"
   website: "https://alessandrobessi.com"
   links:
+    - label: "LinkedIn"
+      url: "https://www.linkedin.com/in/alessandrobessi"
     - label: "GitHub"
       url: "https://github.com/alessandrobessi"
-    - label: "LinkedIn"
-      url: "https://linkedin.com/in/alessandrobessi"
-    - label: "Google Scholar"
-      url: "https://scholar.google.com/citations?hl=en&user=4QiUu3AAAAAJ&view_op=list_works"
+    - label: "Website"
+      url: "https://alessandrobessi.com"
 
 summary: >
-  AI systems engineer with a background spanning production machine
-  learning, software engineering, cloud infrastructure, and computational
-  research. I design and build reliable intelligent systems from model and
-  data workflows through APIs, distributed infrastructure, deployment, and
-  observability. My experience includes production AI in financial services,
-  enterprise cloud systems, technical product development, and highly cited
-  research on complex information systems. I combine deep technical work
-  with architectural decision-making and communication across engineering,
-  clients, executives, and investors.
+  Researcher and engineer with a PhD in Economics and Social Sciences and
+  nearly a decade of enterprise software and AI consulting experience since
+  2017. Recent work includes designing and developing a Go-based payment
+  transaction dispatcher for AI-powered fraud detection, building its AWS
+  infrastructure as code, and deploying and sizing a Valkey-based monitoring
+  cache on Kubernetes. Current focus: high-performance distributed systems,
+  systems programming, reliability, and evidence-based engineering —
+  combining quantitative research, software engineering, and technical
+  coordination.
+
+skills:
+  - category: "Systems & infrastructure"
+    items: ["Go", "Linux", "AWS ECS", "Auto Scaling", "AWS CloudFormation", "Infrastructure as code", "Docker", "Kubernetes", "Helm", "Valkey", "Resource sizing", "Data modeling", "Transaction processing"]
+  - category: "Programming & data"
+    items: ["Python", "TypeScript", "C", "SQL", "Statistics", "Data analysis", "Machine learning"]
+  - category: "Backend & web"
+    items: ["PostgreSQL", "GraphQL", "Hasura", "SvelteKit", "REST APIs"]
+  - category: "Research & engineering methods"
+    items: ["Experimental design", "Quantitative analysis", "Technical documentation", "Technical coordination"]
 
 experience:
   - company: "Negentro"
-    role: "AI Engineer — Machine Learning, Cloud & Software Systems"
-    location: "Remote / Milan, Italy"
-    startDate: "2025-05"
+    role: "Artificial Intelligence Expert"
+    location: "Milan, Italy (remote)"
+    startDate: "2025-06"
     endDate: "Present"
     highlights:
       - "Designed and implemented core components of an AI-enabled employee-development platform using TypeScript, SvelteKit, GraphQL, Hasura, and PostgreSQL."
@@ -36,103 +46,94 @@ experience:
       - "Translated product, privacy, and behavioral-science requirements into application workflows and technical design decisions."
       - "Worked directly with founders, customers, prospects, and investors on product strategy, technical feasibility, and AI positioning."
       - "Contributed across product architecture, backend integration, frontend implementation, deployment, and operational troubleshooting."
+
   - company: "Nextbit"
-    role: "AI Engineer — Machine Learning, Cloud & Software Systems"
-    location: "Remote / Milan, Italy"
+    role: "Artificial Intelligence Expert"
+    focus: "Enterprise Software, Transaction Processing & Data Infrastructure"
+    location: "Milan, Italy (remote)"
     startDate: "2017-03"
     endDate: "Present"
     highlights:
-      - "Designed and delivered machine-learning and software systems for enterprise clients in financial services, including a neural-network-based antifraud solution deployed in production."
-      - "Built and operated cloud-native workloads on AWS across compute, networking, identity, container, storage, and deployment services."
-      - "Designed deployment and integration architectures involving Docker, ECS, Kubernetes, Rancher, PostgreSQL, Valkey, APIs, TLS/mTLS, and enterprise network controls."
-      - "Developed backend services and operational tooling in Python, Go, and TypeScript for secure API integration, state management, automation, and testing."
-      - "Led technical investigations across application, infrastructure, security, and client-network boundaries, converting ambiguous incidents into actionable designs and fixes."
-      - "Worked directly with enterprise stakeholders to gather requirements, evaluate architectural trade-offs, document solutions, and support production delivery."
+      - "Designed and developed a Go-based transaction dispatcher for nationwide credit-card payment processing, routing thousands of transactions per minute to AI fraud-detection engines. Production p99 latency is approximately 5 ms, including fraud-engine response time, against a 30 ms response-time requirement."
+      - "Designed and provisioned the supporting AWS ECS infrastructure with Auto Scaling using AWS CloudFormation."
+      - "Deployed a Valkey-based application cache on Kubernetes for transaction monitoring and evaluated resource sizing and data models."
+      - "Evaluated a sorted-set-based strategy to identify and clean up stale monitoring records through ordered range queries rather than full keyspace scans."
+      - "Coordinate technical activities and translate business and operational requirements into implementation decisions."
+      - "Contribute to applied machine learning, statistical modeling, and data-driven enterprise software solutions."
 
-education:
-  - institution: "Imperial College Business School"
-    degree: "Executive Education Programme"
-    field: "Venture Capital and Startup Investing"
-    location: "Remote / London, UK"
-    endDate: "2023"
-
-  - institution: "University of Southern California"
-    degree: "Postdoctoral Research"
-    field: "Computer Science"
+  - company: "USC Information Sciences Institute"
+    role: "Postdoctoral Researcher"
     location: "Marina del Rey, CA, USA"
+    startDate: "2016"
     endDate: "2017"
+    highlights:
+      - "Conducted computational social science research on information diffusion, misinformation, and automated accounts in online social networks."
+      - "Applied statistical and network analysis methods to social media data, including the influence of social bots during the 2016 U.S. presidential election."
+      - "Contributed to scientific publications in an international research environment."
 
-  - institution: "Sant'Anna School of Advanced Studies / IUSS Pavia"
-    degree: "Ph.D."
-    field: "Economics and Social Sciences"
-    location: "Pisa, Italy / Pavia, Italy"
-    endDate: "2016"
-  
-  - institution: "University of Firenze"
-    degree: "M.Sc. cum laude"
-    field: "Statistics"
-    location: "Firenze, Italy"
+  - company: "IMT School for Advanced Studies Lucca"
+    role: "Visiting Research Fellow"
+    location: "Lucca, Italy"
+    startDate: "2014-04"
+    endDate: "2016-08"
+    summary: "Visiting research during doctoral training."
+
+  - company: "University of Florence"
+    role: "Research Assistant"
+    location: "Florence, Italy"
+    startDate: "2010"
     endDate: "2013"
-  
-  - institution: "University of Firenze"
-    degree: "B.A."
-    field: "Economics"
-    location: "Firenze, Italy"
-    endDate: "2010"
-
-research:
-  publications: "40+ peer-reviewed publications"
-  citations: "10,000+ citations (Google Scholar, as of 2026)"
-  scholarUrl: "https://scholar.google.com/citations?hl=en&user=4QiUu3AAAAAJ&view_op=list_works"
-
-skills:
-  - category: "Programming"
-    items: ["Python", "Go", "TypeScript", "JavaScript", "SQL"]
-  - category: "AI & Data"
-    items: ["Machine Learning", "Neural Networks", "LLM Applications", "Small Language Models", "Model Inference", "Statistical Modelling", "Experiment Design"]
-  - category: "Cloud & Infrastructure"
-    items: ["AWS", "Docker", "ECS", "Kubernetes", "Rancher", "Linux", "Networking", "IAM", "TLS/mTLS", "CI/CD", "GitHub Actions"]
-  - category: "Backend & Data Systems"
-    items: ["Node.js", "REST APIs", "GraphQL", "Hasura", "PostgreSQL", "Valkey/Redis", "SvelteKit"]
 
 projects:
-  - name: "Efficient AI Lab — CPU-first language-model systems"
-    description: >
-      An engineering laboratory for benchmarking, optimizing, and deploying
-      small language models on commodity CPU infrastructure. Includes
-      reproducible inference benchmarks, quantization experiments, Go/Python
-      tooling, containerized deployment, observability, and architecture
-      studies.
-    highlights:
-      - "Benchmarked latency, throughput, memory use, and quality across model and quantization configurations."
-      - "Built reproducible local and containerized inference environments."
+  - name: "Efficient AI Lab"
     url: "https://github.com/alessandrobessi/efficient-ai-lab"
-    tech: ["Python", "Go", "llama.cpp", "Docker", "Kubernetes"]
+    description: "Engineering laboratory for benchmarking, optimizing, and deploying small language models on commodity CPU infrastructure: reproducible latency, throughput, memory, and quality benchmarks across model and quantization configurations, with Go/Python tooling and containerized deployment (llama.cpp, Docker, Kubernetes)."
+  - name: "Thinking in Cycles"
+    url: "https://github.com/alessandrobessi/thinking-in-cycles"
+    site: "https://alessandrobessi.github.io/thinking-in-cycles"
+    description: "Linux and performance engineering study: processes and threads, scheduling, CPUs, caches, memory and NUMA, and observability with perf, flame graphs, BCC, and bpftrace."
+  - name: "Thinking in Packets"
+    url: "https://github.com/alessandrobessi/thinking-in-packets"
+    site: "https://alessandrobessi.github.io/thinking-in-packets"
+    description: "Study of computer network mechanisms, from signals and IP addressing through routing, DNS, encryption, HTTP, and cloud networking."
+  - name: "Fast Linear Regression"
+    url: "https://github.com/alessandrobessi/fast-linear-regression"
+    description: "Numerical computation of linear regression implemented in C."
+  - name: "qwik"
+    url: "https://github.com/alessandrobessi/qwik"
+    description: "Go command-line utility for querying Wikipedia."
+  - name: "Bessi Labs"
+    url: "https://www.bessilabs.com/"
+    description: "Independent laboratory for systems engineering and reproducible experiments."
 
-books:
-  - title: "Thinking in Packets: A Mental Model for Computer Networks"
-    description: >
-      An accessible introduction to computer networking for readers without a
-      technical background, building understanding from the simplest
-      networking problem up to modern internet infrastructure — covering
-      signals, IP addressing, routing, DNS, encryption, HTTP, and cloud
-      networking.
-    url: "https://alessandrobessi.github.io/thinking-in-packets"
-    repo: "https://github.com/alessandrobessi/thinking-in-packets"
-  - title: "Thinking in Tokens: A Mental Model for Modern AI Systems"
-    description: >
-      A conceptual introduction to modern AI for curious readers without a
-      math or programming background, explaining tokens, embeddings,
-      transformers, and hallucination as one cumulative mental model rather
-      than a list of disconnected techniques.
-    url: "https://alessandrobessi.github.io/thinking-in-tokens"
-    repo: "https://github.com/alessandrobessi/thinking-in-tokens"
-  - title: "Thinking in Cycles: A Mental Model for Linux Performance"
-    description: >
-      A practical, intuition-first guide to Linux performance engineering,
-      building a cumulative model of how workloads become processes and
-      threads, how Linux schedules them, how CPUs, caches, memory, and NUMA
-      shape performance, and how tools like perf, flame graphs, BCC, and
-      bpftrace expose each layer.
-    url: "https://alessandrobessi.github.io/thinking-in-cycles"
-    repo: "https://github.com/alessandrobessi/thinking-in-cycles"
+education:
+  - institution: "Scuola Superiore IUSS Pavia / Scuola Superiore Sant'Anna"
+    degree: "PhD"
+    field: "Economics and Social Sciences"
+    location: "Pavia / Pisa, Italy"
+    startDate: "2013"
+    endDate: "2016"
+  - institution: "University of Florence"
+    degree: "MSc cum laude"
+    field: "Statistics"
+    location: "Florence, Italy"
+    endDate: "2013"
+  - institution: "University of Florence"
+    degree: "BA"
+    field: "Economics"
+    location: "Florence, Italy"
+    endDate: "2010"
+  - institution: "Imperial College Business School"
+    degree: "Executive education"
+    field: "Venture Capital: Master Startup Funding and Investment Strategies"
+    endDate: "2023"
+
+publications:
+  metrics: "40+ peer-reviewed publications · 10,000+ citations (Google Scholar, as of 2026)"
+  scholarUrl: "https://scholar.google.com/citations?hl=en&user=4QiUu3AAAAAJ&view_op=list_works"
+  items:
+    - "The spreading of misinformation online"
+    - "Science vs Conspiracy: Collective Narratives in the Age of Misinformation"
+    - "Viral Misinformation: The Role of Homophily and Polarization"
+
+languages: ["Italian", "English"]

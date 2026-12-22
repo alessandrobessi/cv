@@ -1,4 +1,6 @@
-function escapeHtml(value) {
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export function escapeHtml(value) {
   return String(value)
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
@@ -7,12 +9,20 @@ function escapeHtml(value) {
     .replaceAll("'", '&#39;');
 }
 
+// "2017-03" -> "Mar 2017"; "2016" and "Present" pass through unchanged.
+export function formatDate(value) {
+  const match = /^(\d{4})-(\d{2})$/.exec(String(value ?? ''));
+  return match ? `${MONTHS[Number(match[2]) - 1]} ${match[1]}` : String(value ?? '');
+}
+
+export function formatDateRange(startDate, endDate) {
+  if (startDate && endDate) return `${formatDate(startDate)} – ${formatDate(endDate)}`;
+  return formatDate(startDate || endDate || '');
+}
+
 function renderLinks(links = []) {
   return links
-    .map(
-      (link) =>
-        `<a href="${escapeHtml(link.url)}">${escapeHtml(link.label)}</a>`
-    )
+    .map((link) => `<a href="${escapeHtml(link.url)}">${escapeHtml(link.label)}</a>`)
     .join('<span class="sep">·</span>');
 }
 
@@ -22,14 +32,14 @@ function renderContact(basics) {
   if (basics.email)
     parts.push(`<a href="mailto:${escapeHtml(basics.email)}">${escapeHtml(basics.email)}</a>`);
   if (basics.phone) parts.push(escapeHtml(basics.phone));
-  if (basics.website)
-    parts.push(`<a href="${escapeHtml(basics.website)}">${escapeHtml(basics.website)}</a>`);
   return parts.join('<span class="sep">·</span>');
 }
 
-function renderDateRange(startDate, endDate) {
-  if (startDate && endDate) return `${escapeHtml(startDate)} – ${escapeHtml(endDate)}`;
-  return escapeHtml(startDate || endDate || '');
+function renderList(items = []) {
+  if (!items.length) return '';
+  return `<ul>
+        ${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('\n        ')}
+      </ul>`;
 }
 
 function renderExperience(experience = []) {
@@ -38,15 +48,12 @@ function renderExperience(experience = []) {
       (job) => `
     <div class="entry">
       <div class="entry-header">
-        <span class="entry-title">${escapeHtml(job.role)} · ${escapeHtml(job.company)}</span>
-        <span class="entry-dates">${renderDateRange(job.startDate, job.endDate)}</span>
+        <h3 class="entry-title">${escapeHtml(job.role)} · ${escapeHtml(job.company)}</h3>
+        <span class="entry-dates">${escapeHtml(formatDateRange(job.startDate, job.endDate))}</span>
       </div>
-      <div class="entry-subtitle">${escapeHtml(job.location)}</div>
-      <ul>
-        ${(job.highlights || [])
-          .map((highlight) => `<li>${escapeHtml(highlight)}</li>`)
-          .join('\n        ')}
-      </ul>
+      <div class="entry-subtitle">${[job.focus && `<em>${escapeHtml(job.focus)}</em>`, job.location && escapeHtml(job.location)].filter(Boolean).join(' · ')}</div>
+      ${job.summary ? `<p>${escapeHtml(job.summary)}</p>` : ''}
+      ${renderList(job.highlights)}
     </div>`
     )
     .join('\n');
@@ -56,13 +63,12 @@ function renderEducation(education = []) {
   return education
     .map(
       (edu) => `
-    <div class="entry">
+    <div class="entry compact">
       <div class="entry-header">
-        <span class="entry-title">${escapeHtml(edu.degree)}, ${escapeHtml(edu.field)}</span>
-        <span class="entry-dates">${renderDateRange(edu.startDate, edu.endDate)}</span>
+        <h3 class="entry-title">${escapeHtml(edu.degree)}, ${escapeHtml(edu.field)}</h3>
+        <span class="entry-dates">${escapeHtml(formatDateRange(edu.startDate, edu.endDate))}</span>
       </div>
-      <div class="entry-subtitle">${escapeHtml(edu.institution)} · ${escapeHtml(edu.location)}</div>
-      ${edu.details ? `<p>${escapeHtml(edu.details)}</p>` : ''}
+      <div class="entry-subtitle">${[edu.institution, edu.location].filter(Boolean).map(escapeHtml).join(' · ')}</div>
     </div>`
     )
     .join('\n');
@@ -72,63 +78,41 @@ function renderSkills(skills = []) {
   return skills
     .map(
       (group) => `
-    <div class="skill-group">
-      <span class="skill-category">${escapeHtml(group.category)}:</span>
-      <span class="skill-items">${(group.items || []).map(escapeHtml).join(', ')}</span>
-    </div>`
+    <p class="skill-group"><span class="skill-category">${escapeHtml(group.category)}:</span> ${(group.items || []).map(escapeHtml).join(', ')}</p>`
     )
     .join('\n');
 }
 
 function renderProjects(projects = []) {
-  return projects
-    .map(
-      (project) => `
-    <div class="entry">
-      <div class="entry-header">
-        <span class="entry-title">
-          ${project.url ? `<a href="${escapeHtml(project.url)}">${escapeHtml(project.name)}</a>` : escapeHtml(project.name)}
-        </span>
-      </div>
-      <p>${escapeHtml(project.description)}</p>
-      ${project.highlights?.length ? `<ul>
-        ${project.highlights.map((highlight) => `<li>${escapeHtml(highlight)}</li>`).join('\n        ')}
-      </ul>` : ''}
-      ${project.tech ? `<div class="entry-subtitle">${project.tech.map(escapeHtml).join(', ')}</div>` : ''}
-    </div>`
-    )
-    .join('\n');
+  return `<ul class="projects">
+      ${projects
+        .map(
+          (project) =>
+            `<li><a class="project-name" href="${escapeHtml(project.url)}">${escapeHtml(project.name)}</a> — ${escapeHtml(project.description)}${
+              project.site ? ` <a href="${escapeHtml(project.site)}">(read online)</a>` : ''
+            }</li>`
+        )
+        .join('\n      ')}
+    </ul>`;
 }
 
-function renderBooks(books = []) {
-  return books
-    .map(
-      (book) => `
-    <div class="entry">
-      <div class="entry-header">
-        <span class="entry-title">
-          ${book.url ? `<a href="${escapeHtml(book.url)}">${escapeHtml(book.title)}</a>` : escapeHtml(book.title)}
-        </span>
-        ${book.year ? `<span class="entry-dates">${escapeHtml(book.year)}</span>` : ''}
-      </div>
-      ${book.description ? `<p>${escapeHtml(book.description)}</p>` : ''}
-      ${book.url || book.repo ? `<div class="entry-subtitle">${[
-        book.url && `<a href="${escapeHtml(book.url)}">Read online</a>`,
-        book.repo && `<a href="${escapeHtml(book.repo)}">GitHub</a>`,
-      ].filter(Boolean).join(' · ')}</div>` : ''}
-    </div>`
-    )
-    .join('\n');
+function renderPublications(publications) {
+  return `${publications.metrics ? `<p>${escapeHtml(publications.metrics)}</p>` : ''}
+    <ul class="projects">
+      ${(publications.items || []).map((title) => `<li>“${escapeHtml(title)}”</li>`).join('\n      ')}
+    </ul>
+    ${publications.scholarUrl ? `<p class="note">Full list: <a href="${escapeHtml(publications.scholarUrl)}">Google Scholar</a></p>` : ''}`;
 }
 
-function renderResearch(research) {
-  const parts = [research.publications, research.citations].filter(Boolean).map(escapeHtml);
-  return `
-    <p>${parts.join(' · ')}${research.scholarUrl ? ` — <a href="${escapeHtml(research.scholarUrl)}">Google Scholar</a>` : ''}</p>`;
+function section(title, body) {
+  return body ? `<section>
+      <h2>${title}</h2>
+      ${body}
+    </section>` : '';
 }
 
 export function renderResume(data) {
-  const { basics, summary, experience, education, skills, projects, books, research } = data;
+  const { basics, summary, experience, education, skills, projects, publications, languages } = data;
 
   return `<!doctype html>
 <html lang="en">
@@ -148,40 +132,13 @@ export function renderResume(data) {
       <a class="download-pdf no-print" href="cv.pdf">Download PDF</a>
     </header>
 
-    ${summary ? `<section>
-      <h2>Summary</h2>
-      <p>${escapeHtml(summary.trim())}</p>
-    </section>` : ''}
-
-    ${skills?.length ? `<section>
-      <h2>Skills</h2>
-      ${renderSkills(skills)}
-    </section>` : ''}
-
-    ${experience?.length ? `<section>
-      <h2>Experience</h2>
-      ${renderExperience(experience)}
-    </section>` : ''}
-
-    ${projects?.length ? `<section>
-      <h2>Projects</h2>
-      ${renderProjects(projects)}
-    </section>` : ''}
-
-    ${research ? `<section>
-      <h2>Research Impact</h2>
-      ${renderResearch(research)}
-    </section>` : ''}
-
-    ${books?.length ? `<section>
-      <h2>Technical Writing &amp; Books</h2>
-      ${renderBooks(books)}
-    </section>` : ''}
-
-    ${education?.length ? `<section>
-      <h2>Education</h2>
-      ${renderEducation(education)}
-    </section>` : ''}
+    ${section('Professional Summary', summary && `<p>${escapeHtml(summary.trim())}</p>`)}
+    ${section('Technical Skills', skills?.length && renderSkills(skills))}
+    ${section('Professional Experience', experience?.length && renderExperience(experience))}
+    ${section('Selected Projects', projects?.length && renderProjects(projects))}
+    ${section('Education', education?.length && renderEducation(education))}
+    ${section('Selected Publications', publications?.items?.length && renderPublications(publications))}
+    ${section('Languages', languages?.length && `<p>${languages.map(escapeHtml).join(', ')}</p>`)}
   </main>
 </body>
 </html>

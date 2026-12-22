@@ -6,7 +6,7 @@ A single-source CV/resume that builds into both a webpage (GitHub Pages) and a P
 
 - All content lives in [`content/resume.yaml`](content/resume.yaml) — edit this to update your CV.
 - `src/template.mjs` renders that data into an HTML page; `src/style.css` styles it for both screen and print.
-- `scripts/build.mjs` builds `dist/index.html` from the YAML + template.
+- `scripts/build.mjs` builds `dist/index.html` from the YAML + template, plus `dist/cv.md`, a single-column Markdown/plaintext version for application forms (`src/markdown.mjs`).
 - `scripts/pdf.mjs` uses Playwright to print `dist/index.html` to `dist/cv.pdf`, so the PDF always matches the webpage exactly.
 - `.github/workflows/deploy.yml` runs both build steps and deploys `dist/` to GitHub Pages on every push to `main`.
 
